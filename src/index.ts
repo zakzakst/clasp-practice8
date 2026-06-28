@@ -1,19 +1,30 @@
+const MY_ADDRESS = process.env.MY_ADDRESS!;
+
 const sendTestMail = () => {
   // GmailApp.sendEmail(
-  //   "e1433104@gmail.com",
+  //   MY_ADDRESS,
   //   "GASテスト",
   //   "こんにちは！GASから送信しました。",
   // );
 
-  GmailApp.sendEmail(
-    "e1433104@gmail.com",
-    "GAS Step2",
-    "これはStep2の練習メールです。",
-    {
-      name: "GAS学習",
-      cc: "e1433104@gmail.com",
-    },
-  );
+  GmailApp.sendEmail(MY_ADDRESS, "GAS Step2", "これはStep2の練習メールです。", {
+    name: "GAS学習",
+    cc: MY_ADDRESS,
+  });
+};
+
+const practiceHtmlMail = () => {
+  GmailApp.sendEmail(MY_ADDRESS, "HTMLメール練習", "HTMLメールです。", {
+    htmlBody: `
+        <h1>HTMLメール</h1>
+        <p>こんにちは！</p>
+        <b>太字です！</b>
+        <hr>
+        <p style="color:blue;">
+          青文字です！
+        </p>
+      `,
+  });
 };
 
 /**
