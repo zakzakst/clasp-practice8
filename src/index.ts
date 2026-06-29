@@ -40,6 +40,14 @@ const practiceAttachment = () => {
   });
 };
 
+const practiceInbox = () => {
+  // const threads = GmailApp.getInboxThreads(0, 5);
+  const threads = GmailApp.search("is:unread");
+  threads.forEach((thread) => {
+    Logger.log(thread.getFirstMessageSubject());
+  });
+};
+
 /**
  * HTMLテンプレートから別HTMLファイルの中身を取り込む（styles/app 用）。
  * @param filename HTMLファイル名
