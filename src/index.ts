@@ -1,4 +1,6 @@
 const MY_ADDRESS = process.env.MY_ADDRESS!;
+const FILE_ID = process.env.FILE_ID!;
+const DOCUMENT_ID = process.env.DOCUMENT_ID!;
 
 const sendTestMail = () => {
   // GmailApp.sendEmail(
@@ -24,6 +26,17 @@ const practiceHtmlMail = () => {
           青文字です！
         </p>
       `,
+  });
+};
+
+const practiceAttachment = () => {
+  const file = DriveApp.getFileById(FILE_ID);
+  const document = DriveApp.getFileById(DOCUMENT_ID);
+  GmailApp.sendEmail(MY_ADDRESS, "添付ファイル練習", "添付しています。", {
+    attachments: [
+      file.getBlob(),
+      document.getAs("application/pdf").setName("日報.pdf"),
+    ],
   });
 };
 
